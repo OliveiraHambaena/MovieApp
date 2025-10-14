@@ -23,7 +23,7 @@ This is a React-based movie application that allows users to browse popular movi
 1. **Clone the Repository**:
    ```bash
    git clone https://github.com/OliveiraHambaena/my-coding-projects.git
-   cd "Movie App"
+   cd "Movie App/M"
    ```
    2.**Install Dependencies**:
    npm install
@@ -39,7 +39,6 @@ npm run preview
 
 ## Future Enhancements
 
-- Allow to view movie trailers and reviews.
 - Implement user authentication for personalized features.
 - Allow users to rate movies and leave reviews.
 - Add support for filtering movies by genre or release year.

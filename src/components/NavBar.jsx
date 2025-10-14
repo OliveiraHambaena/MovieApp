@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
-import "../css/Navbar.css";
+import "../css/NavBar.css";
 
 function NavBar() {
   const { user, logout } = useAuth();
@@ -18,7 +18,6 @@ function NavBar() {
       </div>
       <div className="navbar-links">
         <Link to="/">Home</Link>
-        <Link to="/tvshows">TV Shows</Link>
         <Link to="/favorites">Favorites</Link>
         <button onClick={handleLogout}>Logout</button>
       </div>

@@ -1,24 +1,23 @@
 import "../css/Favorites.css";
 import { useMovieContext } from "../contexts/MovieContext";
 import MovieCard from "../components/MovieCard";
-import { useAuth } from "../contexts/AuthContext";
-import { useEffect, useState } from "react";
-import { getFavorites } from "../services/favorites";
 
 function Favorites() {
-  const { user } = useAuth();
-  const [favorites, setFavorites] = useState([]);
+  const { favorites, isUsingDatabase } = useMovieContext();
 
-  useEffect(() => {
-    if (user) {
-      getFavorites(user.id).then(({ data }) => setFavorites(data || []));
-    }
-  }, [user]);
-
-  if (favorites.length > 0) {
+  if (favorites && favorites.length > 0) {
     return (
       <div className="favorites">
-        <h2>Your Favorites</h2>
+        <div className="favorites-header">
+          <h2>Your Favorites</h2>
+          <div className="storage-status">
+            {isUsingDatabase ? (
+              <span className="status-database">💾 Database Storage</span>
+            ) : (
+              <span className="status-local">💻 Local Storage</span>
+            )}
+          </div>
+        </div>
         <div className="movies-grid">
           {favorites.map((movie) => (
             <MovieCard movie={movie} key={movie.id} />
@@ -32,6 +31,13 @@ function Favorites() {
     <div className="favorites-empty">
       <h2>No Favorite Movies Yet</h2>
       <p>Start adding movies to your favorites and they will appear here!</p>
+      <div className="storage-info">
+        {isUsingDatabase ? (
+          <p className="info-text">💾 Favorites are saved to the database</p>
+        ) : (
+          <p className="info-text">💻 Favorites are saved locally (install Node.js for database sync)</p>
+        )}
+      </div>
     </div>
   );
 }
