@@ -10,7 +10,7 @@ export const MovieProvider = ({children}) => {
     const [isUsingDatabase, setIsUsingDatabase] = useState(false)
     const { user } = useAuth()
 
-    // Check if Supabase is available
+    // Check if Supabase is available and load favorites
     useEffect(() => {
         const checkSupabase = async () => {
             try {
@@ -20,6 +20,9 @@ export const MovieProvider = ({children}) => {
                     setIsUsingDatabase(true)
                     if (user) {
                         await loadFavoritesFromDatabase()
+                    } else {
+                        // Clear favorites when user logs out
+                        setFavorites([])
                     }
                 }
             } catch (error) {
