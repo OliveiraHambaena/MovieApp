@@ -43,6 +43,8 @@ export const MovieProvider = ({children}) => {
     }
 
     const loadFavoritesFromDatabase = async () => {
+        if (!user) return
+        
         try {
             const { supabase } = await import("../config/supabase")
             const { data, error } = await supabase
@@ -52,8 +54,6 @@ export const MovieProvider = ({children}) => {
 
             if (error) {
                 console.error('Error loading favorites from database:', error)
-                // Fallback to localStorage
-                loadFavoritesFromLocalStorage()
                 return
             }
 
@@ -69,8 +69,6 @@ export const MovieProvider = ({children}) => {
             setFavorites(favoriteMovies)
         } catch (error) {
             console.error('Error loading favorites from database:', error)
-            // Fallback to localStorage
-            loadFavoritesFromLocalStorage()
         }
     }
 
@@ -91,8 +89,6 @@ export const MovieProvider = ({children}) => {
 
                 if (error) {
                     console.error('Error adding to favorites in database:', error)
-                    // Fallback to localStorage
-                    addToFavoritesLocalStorage(movie)
                     return
                 }
 
@@ -100,8 +96,6 @@ export const MovieProvider = ({children}) => {
                 return
             } catch (error) {
                 console.error('Error adding to favorites in database:', error)
-                // Fallback to localStorage
-                addToFavoritesLocalStorage(movie)
                 return
             }
         }
@@ -130,8 +124,6 @@ export const MovieProvider = ({children}) => {
 
                 if (error) {
                     console.error('Error removing from favorites in database:', error)
-                    // Fallback to localStorage
-                    removeFromFavoritesLocalStorage(movieId)
                     return
                 }
 
@@ -139,8 +131,6 @@ export const MovieProvider = ({children}) => {
                 return
             } catch (error) {
                 console.error('Error removing from favorites in database:', error)
-                // Fallback to localStorage
-                removeFromFavoritesLocalStorage(movieId)
                 return
             }
         }
