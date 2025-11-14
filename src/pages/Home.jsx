@@ -1,52 +1,52 @@
-import MovieCard from "../components/MovieCard";
-import MovieDetail from "../components/MovieDetail";
 import { useState, useEffect } from "react";
-import { searchMovies, getPopularMovies } from "../services/api";
+import MovieCard from "../components/MovieCard";
+import { getPopularMovies, searchMovies } from "../services/api";
 import "../css/Home.css";
 
 function Home() {
-  const [searchQuery, setSearchQuery] = useState("");
   const [movies, setMovies] = useState([]);
-  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(true);
-  const [selectedMovieId, setSelectedMovieId] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const loadPopularMovies = async () => {
-      try {
-        const popularMovies = await getPopularMovies();
-        setMovies(popularMovies);
-      } catch (err) {
-        console.log(err);
-        setError("Failed to load movies...");
-      } finally {
-        setLoading(false);
-      }
-    };
-
     loadPopularMovies();
   }, []);
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) return;
-    if (loading) return;
-
-    setLoading(true);
+  const loadPopularMovies = async () => {
     try {
-      const searchResults = await searchMovies(searchQuery);
-      setMovies(searchResults);
+      setLoading(true);
       setError(null);
-    } catch (err) {
-      console.log(err);
-      setError("Failed to search movies...");
+      const popularMovies = await getPopularMovies();
+      setMovies(popularMovies);
+    } catch (error) {
+      console.error("Failed to load movies:", error);
+      setError("Failed to load movies. Please check your TMDB API key.");
+      setMovies([]);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleMovieClick = (movieId) => {
-    setSelectedMovieId(movieId);
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    if (!searchQuery.trim()) {
+      loadPopularMovies();
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+      const results = await searchMovies(searchQuery);
+      setMovies(results);
+    } catch (error) {
+      console.error("Failed to search movies:", error);
+      setError("Failed to search movies. Please check your TMDB API key.");
+      setMovies([]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,39 +55,39 @@ function Home() {
         <input
           type="text"
           placeholder="Search for movies..."
-          className="search-input"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
+          className="search-input"
         />
         <button type="submit" className="search-button">
           Search
         </button>
       </form>
 
-      {error && <div className="error-message">{error}</div>}
+      {error && (
+        <div className="error-message">
+          <p>{error}</p>
+          <p style={{ fontSize: '14px', marginTop: '10px' }}>
+            Get a new API key from{' '}
+            <a 
+              href="https://www.themoviedb.org/settings/api" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              style={{ color: '#e50914' }}
+            >
+              TMDB Settings
+            </a>
+          </p>
+        </div>
+      )}
 
       {loading ? (
         <div className="loading">Loading...</div>
       ) : (
         <div className="movies-grid">
           {movies.map((movie) => (
-            <div
-              key={movie.id}
-              onClick={() => handleMovieClick(movie.id)}
-              style={{ cursor: "pointer" }}
-            >
-              <MovieCard movie={movie} />
-            </div>
+            <MovieCard key={movie.id} movie={movie} />
           ))}
-        </div>
-      )}
-
-      {selectedMovieId && (
-        <div className="trailer-modal">
-          <MovieDetail movieId={selectedMovieId} />
-          <button onClick={() => setSelectedMovieId(null)}>
-            Close Trailer
-          </button>
         </div>
       )}
     </div>

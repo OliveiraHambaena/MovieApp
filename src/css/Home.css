@@ -42,6 +42,34 @@
   background-color: #f40612;
 }
 
+.loading {
+  text-align: center;
+  padding: 2rem;
+  font-size: 1.2rem;
+}
+
+.error-message {
+  background-color: #ff4444;
+  color: white;
+  padding: 1.5rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.error-message p {
+  margin: 0;
+}
+
+.error-message a {
+  color: white;
+  text-decoration: underline;
+}
+
+.error-message a:hover {
+  color: #ffcccc;
+}
 
 @media (max-width: 639px) {
   .home {
