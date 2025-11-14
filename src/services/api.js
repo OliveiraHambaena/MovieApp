@@ -8,7 +8,6 @@ export const getPopularMovies = async () => {
     if (!response.ok) {
       if (response.status === 403 || response.status === 401) {
         console.warn('TMDB API key is invalid. Please add a valid key.');
-        // Return empty array instead of throwing to prevent app crash
         return [];
       }
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -18,7 +17,6 @@ export const getPopularMovies = async () => {
     return data.results;
   } catch (error) {
     console.error('Error fetching popular movies:', error);
-    // Return empty array on error to prevent app crash
     return [];
   }
 };
@@ -43,6 +41,50 @@ export const searchMovies = async (query) => {
     return data.results;
   } catch (error) {
     console.error('Error searching movies:', error);
+    return [];
+  }
+};
+
+export const getPopularTVShows = async () => {
+  try {
+    const response = await fetch(`${BASE_URL}/tv/popular?api_key=${API_KEY}`);
+    
+    if (!response.ok) {
+      if (response.status === 403 || response.status === 401) {
+        console.warn('TMDB API key is invalid. Please add a valid key.');
+        return [];
+      }
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return data.results;
+  } catch (error) {
+    console.error('Error fetching popular TV shows:', error);
+    return [];
+  }
+};
+
+export const searchTVShows = async (query) => {
+  try {
+    const response = await fetch(
+      `${BASE_URL}/search/tv?api_key=${API_KEY}&query=${encodeURIComponent(
+        query
+      )}`
+    );
+    
+    if (!response.ok) {
+      if (response.status === 403 || response.status === 401) {
+        console.warn('TMDB API key is invalid. Please add a valid key.');
+        return [];
+      }
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return data.results;
+  } catch (error) {
+    console.error('Error searching TV shows:', error);
     return [];
   }
 };
