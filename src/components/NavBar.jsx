@@ -17,7 +17,8 @@ function NavBar() {
         <Link to="/">Movie App</Link>
       </div>
       <div className="navbar-links">
-        <Link to="/">Home</Link>
+        <Link to="/">Movies</Link>
+        <Link to="/tvshows">TV Shows</Link>
         <Link to="/favorites">Favorites</Link>
         <button onClick={handleLogout}>Logout</button>
       </div>

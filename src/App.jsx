@@ -1,6 +1,7 @@
 import "./css/App.css";
 import Favorites from "./pages/Favorites";
 import Home from "./pages/Home";
+import TVShows from "./pages/TVShows";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -38,6 +39,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <Home />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tvshows"
+              element={
+                <ProtectedRoute>
+                  <TVShows />
                 </ProtectedRoute>
               }
             />
